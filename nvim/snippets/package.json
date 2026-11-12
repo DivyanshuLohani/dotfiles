@@ -1,0 +1,11 @@
+{
+  "name": "unity-snippets",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "cs",
+        "path": "./unity.json"
+      }
+    ]
+  }
+}

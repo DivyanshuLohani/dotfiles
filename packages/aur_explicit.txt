@@ -1,0 +1,15 @@
+android-studio
+antigravity-cli
+cmatrix-git
+colord-kde
+crtty-git
+flutter-bin
+google-chrome
+greetd-dms-greeter-git
+neofetch
+pear-desktop
+ruby-fusuma
+unityhub
+vicinae-bin
+visual-studio-code-bin
+yay-debug

@@ -1,3 +1,4 @@
-**/plugins/**
+zsh/plugins/**
+!nvim/lua/plugins/**
 .zcompdump
 .zcompdump-*

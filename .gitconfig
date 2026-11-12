@@ -3,3 +3,5 @@
 	name = Divyanshu Lohani
 [init]
 	defaultBranch = main
+[credential]
+	helper = /usr/lib/git-core/git-credential-libsecret

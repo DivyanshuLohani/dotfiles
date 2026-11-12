@@ -40,6 +40,7 @@ return {
 				markdown = { "mdformat", "markdownlint-cli2", "markdown-toc" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },
+				cs = { "csharpier" },
 				-- python = { "black" },
 			},
 			format_on_save = {

@@ -114,3 +114,5 @@ export NVM_DIR="$HOME/.nvm"
 
 [ -s "/home/divya/.bun/_bun" ] && source "/home/divya/.bun/_bun"
 
+
+export PATH=$PATH:/home/divya/.spicetify

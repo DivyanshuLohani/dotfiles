@@ -13,6 +13,7 @@ return {
 				json = { "prettier" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },
+				cs = { "csharpier" },
 			},
 
 			format_on_save = {

@@ -65,3 +65,4 @@ alias c="clear"
 alias e="exit"
 alias tmux="tmux -u"
 alias google-chrome="google-chrome-stable"
+alias nano='nvim'
