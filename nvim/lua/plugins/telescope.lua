@@ -19,16 +19,16 @@ return {
 			},
 
 			pickers = {
-				file_ignore_patterns = { 'node_modules', '%.git', '%.venv' },
+				file_ignore_patterns = { "node_modules", "%.git", "%.venv" },
 				find_files = {
 					hidden = true,
 				},
-				 live_grep = {
-          file_ignore_patterns = { 'node_modules', '%.git', '%.venv' },
-          additional_args = function(_)
-            return { '--hidden' }
-          end,
-  }
+				live_grep = {
+					file_ignore_patterns = { "node_modules", "%.git", "%.venv" },
+					additional_args = function(_)
+						return { "--hidden" }
+					end,
+				},
 			},
 
 			extensions = {
@@ -36,7 +36,7 @@ return {
 					fuzzy = true,
 					override_generic_sorter = true,
 					override_file_sorter = true,
-					case_mode = "smart_case",
+					case_mode = "ignore_case",
 				},
 			},
 		})
@@ -45,7 +45,13 @@ return {
 
 		-- File navigation
 		vim.keymap.set("n", "<leader>ff", builtin.find_files, {})
+
 		vim.keymap.set("n", "<leader>fg", builtin.live_grep, {})
+		vim.keymap.set("v", "<leader>fg", builtin.live_grep, {})
+
+		vim.keymap.set("n", "<leader>fw", builtin.grep_string, {})
+		vim.keymap.set("v", "<leader>fw", builtin.grep_string, {})
+
 		vim.keymap.set("n", "<leader>fb", builtin.buffers, {})
 		vim.keymap.set("n", "<leader>fh", builtin.help_tags, {})
 

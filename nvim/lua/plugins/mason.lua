@@ -44,6 +44,7 @@ return {
 				"basedpyright",
 				"clangd",
 				"omnisharp",
+				"prismals",
 			},
 		})
 		mason_tool_installer.setup({

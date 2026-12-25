@@ -1,0 +1,15 @@
+id = "local/browser"
+name = "Browser History and Tabs"
+description = "Browse Chrome history and search Plasma browser tabs and history."
+version = "1.0.0"
+plugin_api = 24
+author = "local"
+icon = "history"
+
+[[launcher_provider]]
+id = "browser"
+entry = "launcher.luau"
+prefix = "web"
+glyph = "history"
+include_in_global_search = true
+debounce_ms = 220

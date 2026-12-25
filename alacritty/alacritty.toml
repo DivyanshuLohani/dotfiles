@@ -1,82 +1,81 @@
-
-
-##################################################
-# rudv-ar - 2026
-##################################################
-
-## Configuration for Alacritty, the GPU enhanced terminal emulator.
-## It's a very basic and simple config file, for full configuration, Run `man 5 alacritty`
-
-## GENERAL --------------------------------------------------------
+################################################################################
+# Alacritty Configuration
+# Configured to mirror Kitty setup (JetBrainsMono, tmux, opacity, dark theme)
+################################################################################
 
 [general]
-## Import additional configuration files.
-import = ["~/.config/bspwm/apps/alacritty/theme.toml", "~/.config/bspwm/apps/alacritty/fonts.toml"]
+# Import theme and font configuration
+import = [
+    "~/.config/alacritty/theme.toml",
+    "~/.config/alacritty/fonts.toml",
+    # To switch to retro green phosphor theme, uncomment below:
+    # "~/.config/alacritty/retro-theme.toml"
+]
 
-## You can set shell.program to the path of your favorite shell, e.g. /bin/zsh.
-## Entries in shell.args are passed as arguments to the shell.
-#shell = { program = "/bin/zsh", args = ["--login"] }
-
-## Directory the shell is started in. When this is unset, or "None",
-## the working directory of the parent process will be used.
-#working_directory = "None"
-
-## Live config reload
 live_config_reload = true
-
-## Offer IPC using alacritty msg
 ipc_socket = true
 
-## ENVIRONMENT ----------------------------------------------------
-
-## All key-value pairs in the [env] section will be added as environment variables for any process spawned
-## by Alacritty, including its shell. Some entries may override variables set by alacritty itself.
 [env]
 TERM = "alacritty"
 WINIT_X11_SCALE_FACTOR = "1.0"
 
-## WINDOW ---------------------------------------------------------
+# ------------------------------------------------------------------------------
+# WINDOW CONFIGURATION
+# ------------------------------------------------------------------------------
 [window]
-position = "None"
-dynamic_padding = true
-decorations = "full"
-opacity = 1.0
-blur = false
+# Remove window decorations (titlebar and frame borders)
+decorations = "None"
+
+# Transparency and blur (blur works natively on KDE Plasma Wayland)
+opacity = 0.60
+blur = true
+
+# Dimensions and spacing
 startup_mode = "Windowed"
 dynamic_title = true
-class = { instance = "Alacritty", general = "Alacritty" }
-decorations_theme_variant = "None"
+dynamic_padding = true
 
-## Number of lines/columns (not pixels) in the terminal.
 [window.dimensions]
-columns = 95
-lines = 24
+columns = 100
+lines = 30
 
-## Blank space added around the window in pixels.
 [window.padding]
 x = 12
 y = 12
 
-## SCROLLING ------------------------------------------------------
-[scrolling]
-history = 10000
-multiplier = 3
+# ------------------------------------------------------------------------------
+# HOW TO MOVE WINDOWS WITHOUT TITLEBAR IN KDE PLASMA:
+# ------------------------------------------------------------------------------
+# 1. Mouse Drag (Compositor-level):
+#    - Hold 'Meta' (Windows key) and Left-Click Drag anywhere inside the window.
+#    - Hold 'Meta' and Right-Click Drag anywhere to resize the window.
+# 2. Window Operations Menu:
+#    - Press 'Alt + F3' -> Press 'M' (Move) -> Use arrow keys -> Press Enter.
+# 3. Interactive Move / Resize Shortcuts:
+#    - Press 'Alt + F7' to move using arrow keys.
+#    - Press 'Alt + F8' to resize using arrow keys.
+# 4. Tiling & Snapping:
+#    - Meta + Left/Right Arrow: Tile to half-screen.
+#    - Meta + Up Arrow: Maximize window.
+#    - Meta + Down Arrow: Restore/minimize window.
+#    - Shift + Meta + Drag: Drop into KDE Plasma tiling zones.
+# ------------------------------------------------------------------------------
 
-## BELL -----------------------------------------------------------
-[bell]
-animation = "Linear"
-duration = 20
-command = { program = "paplay", args = ["/usr/share/sounds/freedesktop/stereo/dialog-error.oga"] }
+# ------------------------------------------------------------------------------
+# SHELL
+# ------------------------------------------------------------------------------
+[terminal.shell]
+# Starts tmux new session, matching Kitty configuration
+program = "tmux"
+args = ["new-session"]
+# To use regular zsh instead of tmux, comment the lines above and uncomment:
+# program = "/bin/zsh"
+# args = ["--login"]
 
-## SELECTION ------------------------------------------------------
-[selection]
-save_to_clipboard = true
-
-## CURSOR ---------------------------------------------------------
+# ------------------------------------------------------------------------------
+# CURSOR
+# ------------------------------------------------------------------------------
 [cursor]
-vi_mode_style = "None"
-blink_interval = 750
-blink_timeout = 5
 unfocused_hollow = false
 thickness = 0.15
 
@@ -84,11 +83,32 @@ thickness = 0.15
 shape = "Block"
 blinking = "On"
 
-## MOUSE ----------------------------------------------------------
+# ------------------------------------------------------------------------------
+# SCROLLING
+# ------------------------------------------------------------------------------
+[scrolling]
+history = 10000
+multiplier = 3
+
+# ------------------------------------------------------------------------------
+# BELL
+# ------------------------------------------------------------------------------
+[bell]
+# Disabled audio bell, matching Kitty 'enable_audio_bell no'
+duration = 0
+
+# ------------------------------------------------------------------------------
+# SELECTION & CLIPBOARD
+# ------------------------------------------------------------------------------
+[selection]
+save_to_clipboard = true
+
+# ------------------------------------------------------------------------------
+# MOUSE & URL HINTS
+# ------------------------------------------------------------------------------
 [mouse]
 hide_when_typing = false
 
-## HINTS ----------------------------------------------------------
 [[hints.enabled]]
 command         = "xdg-open"
 hyperlinks      = true
@@ -98,12 +118,18 @@ mouse.enabled   = true
 binding         = { key = "U", mods = "Control|Shift" }
 regex           = "(ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\u0000-\u001F\u007F-\u009F<>\"\\s{-}\\^⟨⟩‘]+"
 
-## DEBUG ----------------------------------------------------------
-[debug]
-render_timer = false
-persistent_logging = false
-log_level = "Warn"
-renderer = "None"
-print_events = false
-highlight_damage = false
-prefer_egl = false
+# ------------------------------------------------------------------------------
+# KEYBOARD SHORTCUTS
+# ------------------------------------------------------------------------------
+[keyboard]
+bindings = [
+    { key = "V",        mods = "Control|Shift", action = "Paste" },
+    { key = "C",        mods = "Control|Shift", action = "Copy" },
+    { key = "Insert",   mods = "Shift",         action = "PasteSelection" },
+    { key = "0",        mods = "Control",       action = "ResetFontSize" },
+    { key = "Equals",   mods = "Control",       action = "IncreaseFontSize" },
+    { key = "Plus",     mods = "Control",       action = "IncreaseFontSize" },
+    { key = "Minus",    mods = "Control",       action = "DecreaseFontSize" },
+    { key = "N",        mods = "Control|Shift", action = "CreateNewWindow" },
+    { key = "L",        mods = "Control|Shift", action = "ClearHistory" },
+]

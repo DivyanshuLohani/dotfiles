@@ -1,4 +1,4 @@
-require("yatline"):setup()
+-- require("yatline"):setup()
 
 -- require("yatline-githead"):setup({
 -- 	show_branch = true,

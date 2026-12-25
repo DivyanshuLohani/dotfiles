@@ -1,68 +1,73 @@
+##################################################
+# Color Theme for Alacritty
+# Matches Kitty (Dark / Catppuccin / Cyberdream)
+##################################################
+
 [colors.primary]
-background = '#0f141c'
-foreground = '#76acff'
- 
+background = "#0f0f0f"
+foreground = "#a6a6a6"
+
 [colors.cursor]
-text = '#dee2ef'
-cursor = '#bdc7dc' 
- 
+text   = "#11111b"
+cursor = "#f5e0dc"
+
 [colors.vi_mode_cursor]
-text = '#0f141c'
-cursor = '#50d8ed' 
- 
-[colors.search.matches]
-foreground = '#3d4758' 
-background = '#a8c8ff' 
- 
-[colors.search.focused_match]
-foreground = '#3d4758' 
-background = '#50d8ed' 
- 
-[colors.footer_bar]
-foreground = '#3d4758' 
-background = '#dee2ef' 
- 
-[colors.hints.start]
-foreground = '#3d4758' 
-background = '#82d3e2' 
- 
-[colors.hints.end]
-foreground = '#3d4758' 
-background = '#82d3e2' 
- 
+text   = "#11111b"
+cursor = "#cba6f7"
+
 [colors.selection]
-text = '#0f141c'
-background = '#50d8ed'
- 
- 
+text       = "#c4c4c4"
+background = "#1a1a1a"
+
+[colors.search.matches]
+foreground = "#11111b"
+background = "#a6e3a1"
+
+[colors.search.focused_match]
+foreground = "#11111b"
+background = "#f38ba8"
+
+[colors.footer_bar]
+foreground = "#11111b"
+background = "#a6adc8"
+
+[colors.hints.start]
+foreground = "#11111b"
+background = "#f9e2af"
+
+[colors.hints.end]
+foreground = "#11111b"
+background = "#89dceb"
+
+# Normal colors
 [colors.normal]
-black = '#181818' 
-red = '#ffb4ab' 
-green = '#50d8ed' 
-yellow = '#006875' 
-blue = '#50d8ed' 
-magenta = '#a8c8ff' 
-cyan = '#82d3e2' 
-white = '#BAC2DE' 
- 
- 
+black   = "#1e1e2e"
+red     = "#f38ba8"
+green   = "#a6e3a1"
+yellow  = "#f9e2af"
+blue    = "#89b4fa"
+magenta = "#cba6f7"
+cyan    = "#94e2d5"
+white   = "#bac2de"
+
+# Bright colors
 [colors.bright]
-black = '#585B70' 
-red = '#F38BA8' 
-green = '#A6E3A1' 
-yellow = '#F9E2AF' 
-blue = '#89B4FA' 
-magenta = '#F5C2E7' 
-cyan = '#94E2D5' 
-white = '#A6ADC8' 
- 
- 
+black   = "#585b70"
+red     = "#f38ba8"
+green   = "#a6e3a1"
+yellow  = "#f9e2af"
+blue    = "#89b4fa"
+magenta = "#f5c2e7"
+cyan    = "#94e2d5"
+white   = "#a6adc8"
+
+# Dim colors
 [colors.dim]
-black = '#45475A' 
-red = '#F38BA8' 
-green = '#A6E3A1' 
-yellow = '#F9E2AF' 
-blue = '#89B4FA' 
-magenta = '#F5C2E7' 
-cyan = '#94E2D5' 
-white = '#BAC2DE'
+black   = "#45475a"
+red     = "#f38ba8"
+green   = "#a6e3a1"
+yellow  = "#f9e2af"
+blue    = "#89b4fa"
+magenta = "#cba6f7"
+cyan    = "#94e2d5"
+white   = "#bac2de"

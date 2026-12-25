@@ -1,0 +1,10 @@
+var float WARP = 0.28
+var float SCAN = 0.38
+var float ABERRATION = 1.0
+var float BLOOM = 0.55
+var float CRT_ARTIFACTS = 1.0
+var float4 TINT = float4(0.2, 1.0, 0.4, 0.9)
+
+startgroup
+    shaders retro-crt
+endgroup

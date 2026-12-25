@@ -1,0 +1,38 @@
+##################################################
+# Retro Phosphor CRT Theme for Alacritty
+# Vintage Green Phosphor (IBM 5151 / VT220 style)
+##################################################
+
+[colors.primary]
+background = "#0a0f0a"
+foreground = "#33ff66"
+
+[colors.cursor]
+text   = "#0a0f0a"
+cursor = "#33ff66"
+
+[colors.selection]
+text       = "#0a0f0a"
+background = "#22aa44"
+
+# Normal colors (monochrome green phosphor palette)
+[colors.normal]
+black   = "#0a0f0a"
+red     = "#2e7d32"
+green   = "#33ff66"
+yellow  = "#55ff77"
+blue    = "#22bb55"
+magenta = "#44ee66"
+cyan    = "#66ff88"
+white   = "#99ffaa"
+
+# Bright colors
+[colors.bright]
+black   = "#1b331b"
+red     = "#4caf50"
+green   = "#66ff99"
+yellow  = "#88ffaa"
+blue    = "#44cc66"
+magenta = "#66ff88"
+cyan    = "#aaffcc"
+white   = "#ccffdd"

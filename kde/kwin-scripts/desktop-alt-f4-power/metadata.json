@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "User Custom Script"
+            }
+        ],
+        "Description": "Closes the active window on Alt+F4, or opens the Shutdown/Restart/Sleep prompt when on the desktop with no app open",
+        "Icon": "system-shutdown",
+        "Id": "desktop-alt-f4-power",
+        "License": "GPL-2.0-or-later",
+        "Name": "Desktop Alt+F4 Power Prompt"
+    },
+    "X-Plasma-API": "javascript"
+}

@@ -1,0 +1,32 @@
+# ==============================================================================
+# Retro CRT Shader Pipeline Settings
+# ==============================================================================
+# WARP: Curviness of the CRT screen (text curves, background stays solid/blurred):
+#   0.00 = Flat screen (no curve, bloom inactive)
+#   0.15 = Subtle modern curved display
+#   0.28 = Classic retro CRT monitor (Active default)
+#   0.40 = Heavy 1980s bulb CRT curve
+var float WARP = 0.10
+
+# BLOOM: Phosphor text glow intensity in curved state:
+#   0.20 = Mild soft glow
+#   0.50 = Vibrant retro phosphor glow (Active default)
+#   0.80 = High intense bloom
+var float BLOOM = 0.25
+
+# SCAN: Scanline darkness intensity (0.0 to 1.0)
+var float SCAN = 0.1
+
+# ABERRATION: Chromatic RGB edge separation (0.0 to 2.0)
+var float ABERRATION = 0.1
+
+# CRT_ARTIFACTS: Enable subtle random CRT noise, specks & intermittent streaks (1.0 = on, 0.0 = off)
+var float CRT_ARTIFACTS = 0
+
+# TINT: Color tint (r, g, b, alpha). Alpha 0.0 keeps full terminal colors.
+# var float4 TINT = float4(1.0, 1.0, 1.0, 1)
+var float4 TINT = float4(0.0, 1.0, 1.0, 0.1)
+
+startgroup
+    shaders retro-crt
+endgroup

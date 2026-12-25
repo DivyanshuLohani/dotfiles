@@ -45,6 +45,23 @@ return {
 					vim.diagnostic.open_float()
 				end, opts)
 
+				opts.desc = "Copy line diagnostics"
+				vim.keymap.set("n", "<leader>dy", function()
+					local diags = vim.diagnostic.get(ev.buf, { lnum = vim.fn.line(".") - 1 })
+					if #diags == 0 then
+						vim.notify("No diagnostics on current line", vim.log.levels.INFO)
+						return
+					end
+					local msg = table.concat(
+						vim.tbl_map(function(d)
+							return d.message
+						end, diags),
+						"\n"
+					)
+					vim.fn.setreg("+", msg)
+					vim.notify("Copied diagnostic to clipboard", vim.log.levels.INFO)
+				end, opts)
+
 				opts.desc = "Show documentation for what is under cursor"
 				vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
 
@@ -70,7 +87,7 @@ return {
 			underline = true,
 			update_in_insert = false,
 			float = {
-				focusable = false,
+				focusable = true,
 				style = "minimal",
 				border = "rounded",
 				source = true,
@@ -385,6 +402,9 @@ return {
 			},
 		})
 
+		-- prismals (Prisma ORM)
+		vim.lsp.config("prismals", {})
+
 		-- Instead of using mason enable all configured LSP via `automatic_enable=true`
 		-- Prefer more control by enable manual server call below via vim.lsp.enable("")
 		-- mason config: lua/sethy/plugins/lsp/mason.lua:22
@@ -403,6 +423,7 @@ return {
 			"clangd",
 			"roslyn",
 			"omnisharp",
+			"prismals",
 		})
 	end,
 }

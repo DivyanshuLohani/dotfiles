@@ -1,7 +1,7 @@
-# Better ls
-alias ls='eza --icons --group-directories-first'
+#Better ls
 
-# Detailed listing
+alias ls='eza --icons --git'
+
 alias ll='eza -lh --icons --git'
 
 # Detailed listing including hidden files
@@ -66,3 +66,12 @@ alias e="exit"
 alias tmux="tmux -u"
 alias google-chrome="google-chrome-stable"
 alias nano='nvim'
+
+# =========================================================
+# Battery / Power
+# =========================================================
+
+alias oneshot='asusctl battery oneshot && asusctl battery info'
+alias batinfo='asusctl battery info'
+alias agy2='HOME="$HOME/.agy-work" agy'
+
